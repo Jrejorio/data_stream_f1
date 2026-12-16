@@ -1,0 +1,16 @@
+certifi==2026.11.20
+charset-normalizer==3.5.3
+confluent-kafka==2.16.2
+idna==3.22
+numpy==2.4.6
+packaging==26.4
+pandas==3.1.2
+pip==26.3.1
+python-dateutil==4.0.0
+python-dotenv==1.2.4
+requests==2.34.2
+setuptools==84.2.1
+tqdm==4.70.2
+tzdata==2026.6
+urllib3==2.8.1
+wheel==0.48.0
