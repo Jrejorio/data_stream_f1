@@ -1,0 +1,7 @@
+data/
+.env
+__pycache__/
+.venv/
+CLAUDE.md
+docs/PLAN.md
+environment.yml
