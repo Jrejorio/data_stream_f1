@@ -1,0 +1,21 @@
+{
+  "session_key": 9947,
+  "speed": 2000,
+  "started_at": "2026-12-19T10:41:28.160748+00:00",
+  "messages": 31468,
+  "delivered": 31468,
+  "failed": 0,
+  "duration_s": 7.531,
+  "throughput_msg_s": 4178.4,
+  "ack_latency_ms": {
+    "p50": 3.75,
+    "p95": 6.33,
+    "max": 59.31
+  },
+  "schedule_lag_s": {
+    "p50": 1.429,
+    "p95": 2.683,
+    "max": 2.817,
+    "final": 2.817
+  }
+}
