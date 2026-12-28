@@ -14,3 +14,7 @@ tqdm==4.70.2
 tzdata==2026.6
 urllib3==2.8.1
 wheel==0.48.0
+pypdf==7.4.2
+chromadb==1.5.9
+# Nécessaire avec chromadb 1.5.9 (incompatible avec tokenizers 1.x : enable_truncation supprimé)
+tokenizers==0.23.3
