@@ -68,7 +68,7 @@ def track_status(payload):
         return "RED FLAG"
     if payload["flag"] == "CHEQUERED":
         return "FINISHED"
-    if payload["flag"] == "CLEAR" and payload["scope"] == "Track":
+    if message == "SESSION STARTED" or (payload["flag"] == "CLEAR" and payload["scope"] == "Track"):
         return "GREEN"
     return None
 
@@ -129,6 +129,25 @@ def get_drivers(db, session_key):
     """All the drivers of this race, in race order."""
     return db.execute("SELECT * FROM drivers WHERE session_key = ? "
                       "ORDER BY position IS NULL, position", (session_key,)).fetchall()
+
+
+def get_races(db):
+    """All the races already received, for the menu of the app."""
+    return db.execute("SELECT * FROM race WHERE now_ts IS NOT NULL").fetchall()
+
+
+def reset_race(db, session_key):
+    """Forget the state of a race, before replaying it from the start."""
+    db.execute("DELETE FROM race WHERE session_key = ?", (session_key,))
+    db.execute("DELETE FROM drivers WHERE session_key = ?", (session_key,))
+    db.commit()
+
+
+def tyre_age(race, driver):
+    """Number of laps done by the current tyres, or None."""
+    if driver["compound"] is None or race["current_lap"] is None:
+        return None
+    return driver["tyre_age_start"] + race["current_lap"] - driver["stint_lap"]
 
 
 def get_driver_names(db, session_key):

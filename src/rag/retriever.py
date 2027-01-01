@@ -4,10 +4,10 @@ import re
 
 import chromadb
 
-from src.consumer.state import get_drivers, get_race
+from src.consumer.state import get_drivers, get_race, tyre_age
 from src.rag.llm import translate_query_to_english
 
-#HYPERPARAMETERS
+# Hyperparameters
 SIMILAR_EVENTS = 30   # candidates close to the question, over the whole race so far
 RECENT_EVENTS = 10    # candidates that just happened
 RECENT_SECONDS = 120  # what "just happened" means, in race time
@@ -122,8 +122,8 @@ def describe_state(race, drivers):
                 f"= {driver['full_name']} ({driver['team']})")
         if driver["gap_to_leader"]:
             line += f", {describe_gap(driver['gap_to_leader'])} behind the leader"
-        if driver["compound"] is not None and race["current_lap"] is not None:
-            age = driver["tyre_age_start"] + race["current_lap"] - driver["stint_lap"]
+        age = tyre_age(race, driver)
+        if age is not None:
             line += f", {driver['compound']} tyres ({age} laps old)"
         lines.append(line)
     return "\n".join(lines)

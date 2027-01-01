@@ -1,3 +1,4 @@
+"""Write the two messages sent to the LLM: its instructions, then the race data and the question."""
 from datetime import datetime, timezone
 
 

@@ -13,10 +13,10 @@ from src.consumer.state import get_driver_names, get_race, open_db, update_state
 from src.consumer.templates import TEMPLATES, event_lap, event_to_text
 from src.producer.replay import ENDPOINTS, RESULTS_DIR, create_topics, percentile
 
-#HYPERPARAMETERS
-BATCH_SIZE = 200 # maximum number of messages handled together
+# Hyperparameters
+BATCH_SIZE = 200  # maximum number of messages handled together
 BATCH_WAIT_SECONDS = 0.1  # maximum time spent waiting to fill a batch
-RETRY_SECONDS = 2 # waiting time before a new try when ChromaDB does not answer
+RETRY_SECONDS = 2  # waiting time before a new try when ChromaDB does not answer
 
 
 def connect_kafka():
