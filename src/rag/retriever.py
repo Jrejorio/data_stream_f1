@@ -4,7 +4,8 @@ import re
 
 import chromadb
 
-from src.consumer.state import get_drivers, get_race, open_db
+from src.consumer.state import get_drivers, get_race
+from src.rag.llm import translate_query_to_english
 
 #HYPERPARAMETERS
 SIMILAR_EVENTS = 30   # candidates close to the question, over the whole race so far
@@ -14,6 +15,10 @@ MAX_EVENTS = 10       # events finally given to the LLM, half of them from race 
 MAX_RULES = 3         # articles of the FIA regulations given to the LLM
 ALPHA = 0.5           # 1 = only similarity, 0 = only recency
 TAU = 300             # seconds after which the recency score is divided by e (about 2.7)
+
+# One of these words in the question = it is in French, and has to be translated.
+FRENCH_WORDS = {"le", "les", "est", "qui", "que", "quel", "quelle", "quels", "quelles",
+                "pourquoi", "comment", "quand", "combien", "où"}
 
 # The regulations do not use the same words as the race messages.
 RULE_WORDS = {
@@ -28,6 +33,14 @@ def connect_chroma():
     """Return the two collections: race events and FIA rules."""
     client = chromadb.HttpClient(host="localhost", port=8000)
     return client.get_or_create_collection("f1_events"), client.get_or_create_collection("f1_rules")
+
+
+def to_english(question):
+    """Translate a French question, because the events and the rules are in English."""
+    words = re.findall(r"\w+", question.lower())
+    if FRENCH_WORDS.intersection(words):
+        return translate_query_to_english(question)
+    return question
 
 
 def add_driver_codes(question, drivers):
@@ -91,7 +104,7 @@ def search_rules(collection, question, events, year):
         if race_word in query.upper():
             query += " " + rule_word
     result = collection.query(query_texts=[query], n_results=MAX_RULES, where={"year": year})
-    return result["documents"][0]
+    return [f"[{year}] {text}" for text in result["documents"][0]]
 
 
 def describe_gap(gap):
@@ -105,7 +118,8 @@ def describe_state(race, drivers):
     lines = [f"{race['name']} | Track status: {race['track_status']} | Weather: {weather}, "
              f"track {race['track_temp']} C"]
     for driver in drivers:
-        line = f"P{driver['position']} #{driver['driver_number']} {driver['acronym']} ({driver['team']})"
+        line = (f"P{driver['position']} #{driver['driver_number']} {driver['acronym']} "
+                f"= {driver['full_name']} ({driver['team']})")
         if driver["gap_to_leader"]:
             line += f", {describe_gap(driver['gap_to_leader'])} behind the leader"
         if driver["compound"] is not None and race["current_lap"] is not None:
@@ -115,16 +129,14 @@ def describe_state(race, drivers):
     return "\n".join(lines)
 
 
-def retrieve(question, session_key):
+def retrieve(question, session_key, db):
     """Everything build_messages() of prompt.py needs, except the question itself."""
     events_collection, rules_collection = connect_chroma()
-    db = open_db()
     race = get_race(db, session_key)
     drivers = get_drivers(db, session_key)
-    db.close()
 
     now = race["now_ts"]
-    query = add_driver_codes(question, drivers)
+    query = add_driver_codes(to_english(question), drivers)
     events = search_events(events_collection, query, session_key, now)
     rules = search_rules(rules_collection, query, events, race["year"])
     events.sort(key=lambda event: event["ts"])  # the LLM reads them in race order

@@ -34,10 +34,10 @@ CREATE TABLE IF NOT EXISTS drivers (
 """
 
 
-def open_db():
+def open_db(path=DB_PATH):
     """Open the SQLite file and create the tables if needed."""
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(DB_PATH)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
     db.executescript(CREATE_TABLES)
     return db
