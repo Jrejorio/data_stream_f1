@@ -1,45 +1,62 @@
-from confluent_kafka.admin import AdminClient, NewTopic
-from confluent_kafka import Producer
-import json
-from datetime import datetime, timezone
-import time
+"""Replay a past race into Kafka, in the original order and at a chosen speed."""
 import hashlib
+import json
 import math
-import statistics            # [metrics] added: percentiles (p50 / p95)
-from pathlib import Path     # [metrics] added: results folder
+import statistics
+import time
+from datetime import datetime, timezone
+from pathlib import Path
 
-RESULTS_DIR = Path("eval/results")   # [metrics] added: where each run's summary JSON is written
-REPORT_EVERY_S = 5.0                 # [metrics] added: wall-clock seconds between two progress lines
+from confluent_kafka import Producer
+from confluent_kafka.admin import AdminClient, NewTopic
 
-ENDPOINTS = ["race_control", "laps", "pit", "stints", "overtakes", "position", 
+RESULTS_DIR = Path("eval/results")
+REPORT_EVERY_S = 5.0  # seconds between two progress lines
+
+ENDPOINTS = ["race_control", "laps", "pit", "stints", "overtakes", "position",
              "intervals", "weather", "drivers", "sessions", "session_result", "clock"]
 EVENT_ENDPOINTS = ["race_control", "laps", "pit", "overtakes", "position", "intervals", "weather"]
-DATE_TYPES = {"sessions" : "stream_start",
-               "drivers" : "date_start",
-               "race_control" : "date", 
-               "laps" : "date_start", 
-               "pit" : "date", 
-               "overtakes" : "date", 
-               "position" : "date", 
-               "intervals" : "date", 
-               "weather" : "date",
-               "stints" : "date_start",
-               "session_result" : "date_end",
-               "clock" : "date"}
+
+# Field that gives the time of each event.
+DATE_TYPES = {
+    "sessions": "stream_start",
+    "drivers": "date_start",
+    "race_control": "date",
+    "laps": "date_start",
+    "pit": "date",
+    "overtakes": "date",
+    "position": "date",
+    "intervals": "date",
+    "weather": "date",
+    "stints": "date_start",
+    "session_result": "date_end",
+    "clock": "date",
+}
+
+# A lap is sent when it starts, so its results are removed: they would leak the future.
+LAP_RESULTS = ["lap_duration", "duration_sector_1", "duration_sector_2", "duration_sector_3",
+               "segments_sector_1", "segments_sector_2", "segments_sector_3",
+               "i1_speed", "i2_speed", "st_speed"]
+
 
 def create_topics():
-    a = AdminClient({"bootstrap.servers": "localhost:9092"})
-    futures = a.create_topics([NewTopic(f"f1.{endpoint}", num_partitions=3, 
-                                        replication_factor=1,
-                                        config={"retention.ms": str(6 * 3600 * 1000)}) for endpoint in ENDPOINTS])
-    return a, futures
+    """Create one topic per endpoint. Topics that already exist are left as they are."""
+    admin = AdminClient({"bootstrap.servers": "localhost:9092"})
+    topics = [NewTopic(f"f1.{endpoint}", num_partitions=3, replication_factor=1,
+                       config={"retention.ms": str(6 * 3600 * 1000)})
+              for endpoint in ENDPOINTS]
+    return admin, admin.create_topics(topics)
+
 
 def add_dates(stints, laps, sessions, drivers, session_result, date_start, date_end):
-    lookup = {}
+    """Give a time to the records that have none, and create the replay clock (one tick per second)."""
+    lap_starts = {}
     for lap in laps:
-        lookup[(lap["driver_number"], lap["lap_number"])] = lap.get("date_start")
+        lap_starts[(lap["driver_number"], lap["lap_number"])] = lap.get("date_start")
+        for field in LAP_RESULTS:
+            lap.pop(field, None)
     for stint in stints:
-        stint["date_start"] = lookup[(stint["driver_number"], stint["lap_start"])]
+        stint["date_start"] = lap_starts[(stint["driver_number"], stint["lap_start"])]
         del stint["lap_end"]
     sessions[0]["stream_start"], sessions[0]["stream_end"] = date_start, date_end
     for driver in drivers:
@@ -48,14 +65,14 @@ def add_dates(stints, laps, sessions, drivers, session_result, date_start, date_
         position["date_end"] = date_end
     start_ts = datetime.fromisoformat(date_start).timestamp()
     end_ts = datetime.fromisoformat(date_end).timestamp()
-    session_duration = end_ts - start_ts
     session_key = sessions[0]["session_key"]
-    clock = [{"date": datetime.fromtimestamp(start_ts + i, tz=timezone.utc).isoformat(),
-              "session_key": session_key}
-             for i in range(math.ceil(session_duration))]
-    return stints, drivers, session_result, clock
+    return [{"date": datetime.fromtimestamp(start_ts + i, tz=timezone.utc).isoformat(),
+             "session_key": session_key}
+            for i in range(math.ceil(end_ts - start_ts))]
+
 
 def stream_bounds(lists):
+    """Dates of the first and last events of the race."""
     dated = [
         (datetime.fromisoformat(record[DATE_TYPES[endpoint]]).timestamp(), record[DATE_TYPES[endpoint]])
         for endpoint in EVENT_ENDPOINTS
@@ -64,120 +81,122 @@ def stream_bounds(lists):
     ]
     return min(dated)[1], max(dated)[1]
 
+
 def merge(session_key):
+    """Read all the files of a race and return one list of events, sorted by time."""
     lists = {}
     for endpoint in ENDPOINTS:
         if endpoint != "clock":
             with open(f"data/raw/{session_key}/{endpoint}.json") as f:
                 lists[endpoint] = json.load(f)
     date_start, date_end = stream_bounds(lists)
-    lists["stints"], lists["drivers"], lists["session_result"], lists["clock"] = add_dates(lists["stints"], lists["laps"], lists["sessions"], 
-                                                                                           lists["drivers"], lists["session_result"], date_start, date_end)
+    lists["clock"] = add_dates(lists["stints"], lists["laps"], lists["sessions"], lists["drivers"],
+                               lists["session_result"], date_start, date_end)
     events = []
     for endpoint, date_type in DATE_TYPES.items():
-        for event in lists[endpoint]:
-            if event[date_type] is None:
+        for payload in lists[endpoint]:
+            if payload[date_type] is None:
                 continue
-            else :
-                ts = datetime.fromisoformat(event[date_type]).timestamp()
-            events.append((ts, endpoint, event))
-    static_replay = sorted(events, key=lambda item: item[0])
-    data_contract = []
-    for i, event in enumerate(static_replay):
-        data_contract.append({"event_id": hashlib.sha1(json.dumps(event[2], sort_keys=True).encode()).hexdigest(),
-        "session_key": session_key,
-        "endpoint": f"{event[1]}",
-        "ts": event[0],    
-        "date": event[2][DATE_TYPES[event[1]]],
-        "lap": event[2].get("lap_number"),
-        "driver_number": event[2].get("driver_number"),
-        "payload": event[2],
-        })
-    return data_contract
+            events.append({
+                "event_id": hashlib.sha1(json.dumps(payload, sort_keys=True).encode()).hexdigest(),
+                "session_key": session_key,
+                "endpoint": endpoint,
+                "ts": datetime.fromisoformat(payload[date_type]).timestamp(),
+                "date": payload[date_type],
+                "lap": payload.get("lap_number"),
+                "driver_number": payload.get("driver_number"),
+                "payload": payload,
+            })
+    return sorted(events, key=lambda event: event["ts"])
 
-def percentile(values, p):                       # [metrics] added: p-th percentile of a list (None if empty)
-    if not values:                               # [metrics]
-        return None                              # [metrics]
-    if len(values) == 1:                         # [metrics] quantiles() needs at least 2 values
-        return values[0]                         # [metrics]
-    return statistics.quantiles(values, n=100, method="inclusive")[p - 1]   # [metrics] 99 cut points → index p-1
 
-def replay(static_replay, speed):
-    stats = {"delivered": 0, "failed": 0, "ack_latencies": []}   # [metrics] added: filled by on_delivery
+def percentile(values, p):
+    """p-th percentile of a list, or None if it is empty."""
+    if not values:
+        return None
+    if len(values) == 1:  # quantiles() needs at least 2 values
+        return values[0]
+    return statistics.quantiles(values, n=100, method="inclusive")[p - 1]
+
+
+def to_ms(seconds):
+    """Seconds -> rounded milliseconds, None stays None."""
+    return None if seconds is None else round(seconds * 1000, 2)
+
+
+def replay(events, speed):
+    """Send the events to Kafka with their original spacing divided by `speed`, and save measurements."""
+    stats = {"delivered": 0, "failed": 0, "ack_latencies": []}
+
     def on_delivery(err, msg):
         if err:
-            stats["failed"] += 1                                   # [metrics] added: count lost messages
+            stats["failed"] += 1
             print("FAILED:", err)
-        else:                                                      # [metrics] added: successful delivery
-            stats["delivered"] += 1                                # [metrics] throughput counter
-            latency = msg.latency()                                # [metrics] seconds from produce() to broker ack
-            if latency is not None:                                # [metrics]
-                stats["ack_latencies"].append(latency)             # [metrics]
-    p = Producer({
-    "bootstrap.servers": "localhost:9092",
-    "enable.idempotence": True,   # no duplicates from producer retries; implies acks=all
-    "linger.ms": 5,               # wait a bit to batch messages (throughput ↑)
-    "compression.type": "lz4",    # optional
+        else:
+            stats["delivered"] += 1
+            latency = msg.latency()  # seconds from produce() to the broker's answer
+            if latency is not None:
+                stats["ack_latencies"].append(latency)
+
+    producer = Producer({
+        "bootstrap.servers": "localhost:9092",
+        "enable.idempotence": True,  # no duplicates from producer retries; implies acks=all
+        "linger.ms": 5,              # wait a bit to send messages in batches
+        "compression.type": "lz4",
     })
-    session_key = static_replay[0]["session_key"]                  # [metrics] added: for the summary / file name
-    first_ts = static_replay[0]["ts"]                              # [metrics] added: race time of the first event
-    started_at = datetime.now(timezone.utc)                        # [metrics] added: wall-clock start (for the file name)
-    wall_start = time.monotonic()                                  # [metrics] added: monotonic start (for durations)
-    schedule_lags = []                                             # [metrics] added: how late each send was vs. the ideal schedule
-    last_report_time, last_report_count = wall_start, 0            # [metrics] added: for the progress line rate
-    prev = static_replay[0]["ts"]
-    for event in static_replay:
-        pres = event["ts"]
-        delay = pres - prev
-        prev = pres
-        time.sleep(delay/speed)
-        now = time.monotonic()                                     # [metrics] added
-        planned = wall_start + (pres - first_ts) / speed           # [metrics] added: when this event should be sent at ×speed
-        schedule_lags.append(now - planned)                        # [metrics] added: > 0 = replay is behind schedule
+    session_key = events[0]["session_key"]
+    first_ts = previous_ts = events[0]["ts"]
+    started_at = datetime.now(timezone.utc)
+    wall_start = time.monotonic()
+    schedule_lags = []  # how late each event is sent, compared with a perfect replay
+    last_report_time, last_report_count = wall_start, 0
+
+    for event in events:
+        time.sleep((event["ts"] - previous_ts) / speed)
+        previous_ts = event["ts"]
+        now = time.monotonic()
+        schedule_lags.append(now - wall_start - (event["ts"] - first_ts) / speed)
         event["produced_at"] = datetime.now(timezone.utc).timestamp()
-        p.produce(
-            f"f1.{event['endpoint']}",
-            key="global",
-            value=json.dumps(event).encode(),
-            on_delivery=on_delivery)
-        p.poll(0)      # serve delivery callbacks — call regularly in your loop!
-        if now - last_report_time >= REPORT_EVERY_S:               # [metrics] added: periodic progress line
-            rate = (stats["delivered"] - last_report_count) / (now - last_report_time)   # [metrics] msg/s since last line
-            print(f"[replay {session_key}] {stats['delivered']}/{len(static_replay)} delivered"   # [metrics]
-                  f" | {rate:.0f} msg/s | race time {event['date']}"                              # [metrics]
-                  f" | behind schedule {schedule_lags[-1]:.2f} s")                                # [metrics]
-            last_report_time, last_report_count = now, stats["delivered"]                        # [metrics]
-    p.flush()      # block until everything is delivered — call before exiting
-    duration = time.monotonic() - wall_start                       # [metrics] added: total wall time incl. flush
+        producer.produce(f"f1.{event['endpoint']}", key="global",
+                         value=json.dumps(event).encode(), on_delivery=on_delivery)
+        producer.poll(0)  # runs on_delivery for the messages already received by Kafka
+        if now - last_report_time >= REPORT_EVERY_S:
+            rate = (stats["delivered"] - last_report_count) / (now - last_report_time)
+            print(f"[replay {session_key}] {stats['delivered']}/{len(events)} delivered"
+                  f" | {rate:.0f} msg/s | race time {event['date']}"
+                  f" | behind schedule {schedule_lags[-1]:.2f} s")
+            last_report_time, last_report_count = now, stats["delivered"]
+    producer.flush()  # waits until everything is delivered
 
-    def ms(value):                                                 # [metrics] added: seconds → rounded ms (or None)
-        return None if value is None else round(value * 1000, 2)   # [metrics]
-
-    acks = stats["ack_latencies"]                                  # [metrics] added
-    summary = {                                                    # [metrics] added: one record per replay run
+    duration = time.monotonic() - wall_start
+    acks = stats["ack_latencies"]
+    summary = {
         "session_key": session_key,
         "speed": speed,
         "started_at": started_at.isoformat(),
-        "messages": len(static_replay),
+        "messages": len(events),
         "delivered": stats["delivered"],
         "failed": stats["failed"],
         "duration_s": round(duration, 3),
         "throughput_msg_s": round(stats["delivered"] / duration, 1) if duration > 0 else None,
-        "ack_latency_ms": {"p50": ms(percentile(acks, 50)), "p95": ms(percentile(acks, 95)),
-                           "max": ms(max(acks) if acks else None)},
-        "schedule_lag_s": {"p50": round(percentile(schedule_lags, 50), 3),
-                           "p95": round(percentile(schedule_lags, 95), 3),
-                           "max": round(max(schedule_lags), 3),
-                           "final": round(schedule_lags[-1], 3)},
+        "ack_latency_ms": {
+            "p50": to_ms(percentile(acks, 50)),
+            "p95": to_ms(percentile(acks, 95)),
+            "max": to_ms(max(acks, default=None)),
+        },
+        "schedule_lag_s": {
+            "p50": round(percentile(schedule_lags, 50), 3),
+            "p95": round(percentile(schedule_lags, 95), 3),
+            "max": round(max(schedule_lags), 3),
+            "final": round(schedule_lags[-1], 3),
+        },
     }
-    print(f"[replay {session_key}] done: {summary['delivered']}/{summary['messages']} delivered, "   # [metrics] added
+    print(f"[replay {session_key}] done: {summary['delivered']}/{summary['messages']} delivered, "
           f"{summary['failed']} failed, {summary['duration_s']} s, {summary['throughput_msg_s']} msg/s, "
           f"ack p50/p95 {summary['ack_latency_ms']['p50']}/{summary['ack_latency_ms']['p95']} ms, "
           f"behind schedule at end {summary['schedule_lag_s']['final']} s")
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)                 # [metrics] added: save the summary as JSON
-    out = RESULTS_DIR / f"producer_{session_key}_x{speed}_{started_at:%Y%m%d-%H%M%S}.json"   # [metrics]
-    out.write_text(json.dumps(summary, indent=2))                  # [metrics]
-    print(f"[replay {session_key}] metrics saved to {out}")        # [metrics]
-    return summary                                                 # [metrics] added: lets main.py compare runs
-
-
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    path = RESULTS_DIR / f"producer_{session_key}_x{speed}_{started_at:%Y%m%d-%H%M%S}.json"
+    path.write_text(json.dumps(summary, indent=2))
+    print(f"[replay {session_key}] metrics saved to {path}")
+    return summary

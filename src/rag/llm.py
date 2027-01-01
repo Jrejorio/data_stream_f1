@@ -1,23 +1,24 @@
+"""Call the LLM: any API compatible with OpenAI's Chat Completions. Settings are read from .env."""
+import logging
 import os
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
 import requests
 from dotenv import load_dotenv
-from collections.abc import Callable
-import logging 
-logger = logging.getLogger(__name__)
 
 load_dotenv()
+logger = logging.getLogger(__name__)
 
 
 class LLMError(RuntimeError):
-    """Exception dédiée aux erreurs de configuration, d'appel HTTP ou de réponse LLM."""
+    """Wrong configuration, failed HTTP call or unusable LLM response."""
 
 
 @dataclass(frozen=True)
 class LLMConfig:
-    """Regroupe les paramètres lus depuis les variables d'environnement."""
+    """Settings read from the environment variables."""
 
     base_url: str
     api_key: str
@@ -27,7 +28,7 @@ class LLMConfig:
 
 
 def _load_config() -> LLMConfig:
-    """Lit et valide la configuration LLM depuis l'environnement."""
+    """Read and check the LLM settings."""
     base_url = os.getenv("LLM_BASE_URL", "").strip().rstrip("/")
     api_key = os.getenv("LLM_API_KEY", "").strip()
     model = os.getenv("LLM_MODEL", "").strip()
@@ -56,7 +57,7 @@ def _load_config() -> LLMConfig:
 
 
 def _extract_content(payload: dict[str, Any]) -> str:
-    """Extrait le texte de réponse depuis le JSON d'une API compatible Chat Completions."""
+    """Get the answer out of the JSON returned by the API."""
     try:
         answer = payload["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError) as e:
@@ -80,7 +81,7 @@ def generate(
     max_tokens: int | None = None,
     timeout_sec: float | None = None,
 ) -> str:
-    """Envoie (system_prompt, user_prompt) au LLM et retourne le texte généré."""
+    """Send the two prompts to the LLM and return its answer."""
     config = _load_config()
     effective_temperature = (
         temperature if temperature is not None else config.temperature
@@ -146,18 +147,16 @@ TRANSLATION_SYSTEM_PROMPT = (
 )
 
 
-
 def translate_query_to_english(
     question: str,
     *,
     llm_fn: Callable[..., str] = generate,
     timeout_sec: float | None = 20.0,
 ) -> str:
-    """Traduit/reformule une question utilisateur en courte requête de recherche anglaise.
+    """Turn a question into a short English search query.
 
-    En cas d'erreur LLM ou de sortie vide, retourne la question originale nettoyée.
+    If the LLM fails or returns nothing, the original question is used.
     """
-
     clean_question = question.strip()
     if not clean_question:
         return ""
@@ -188,8 +187,6 @@ def translate_query_to_english(
     return cleaned
 
 
-
-
 if __name__ == "__main__":
     def _failing_llm(*args: Any, **kwargs: Any) -> str:
         raise LLMError("Simulated failure")
@@ -197,9 +194,8 @@ if __name__ == "__main__":
     sample = "drapeau rouge interruption de course et pénalité"
     assert translate_query_to_english(sample, llm_fn=_failing_llm) == sample
     assert translate_query_to_english("   ", llm_fn=_failing_llm) == ""
-    print("Tests hors ligne : OK")
+    print("Offline tests: OK")
 
     translated = translate_query_to_english(sample)
     print(f"FR : {sample}")
     print(f"EN : {translated}")
-

@@ -1,7 +1,17 @@
-data/
+# Local files
 .env
-__pycache__/
 .venv/
+__pycache__/
+.DS_Store
+
+# Downloaded races and race state
+data/
+
+# Measurements written by each local run
+eval/results/producer_*.json
+eval/results/indexer_*.json
+
+# Personal notes
 CLAUDE.md
 docs/PLAN.md
 environment.yml
