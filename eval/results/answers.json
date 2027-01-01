@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "question": "Why is the safety car out?",
+    "reference": "Safety car deployed at 16:32:53 on lap 30. The data does not state the exact cause.",
+    "answer": "As of Lap 30, 16:33:19 UTC, the safety car was deployed at **16:32:53 UTC** on Lap 30 [Lap 30 | 16:32:53 UTC] 【RACE CONTROL: SAFETY CAR DEPLOYED】.  \n\nThe FIA Sporting Regulations state that the safety car may be brought into operation “to neutralise a sprint session or a race … when Competitors or officials are in immediate physical danger on or near the track but the circumstances are not such as to necessitate suspending the sprint session or the race” (Article 55.3, 2024).  \n\nThe most recent incident preceding the deployment was a **10‑second time penalty** issued to car 81 (Oscar Piastri) for “causing a collision” at **16:31:07 UTC** on Lap 29 [Lap 29 | 16:31:07 UTC] 【FIA STEWARDS: 10 SECOND TIME PENALTY FOR CAR 81 – CAUSING A COLLISION】.  \n\nWhile the exact on‑track event is not detailed in the data, the timing of the penalty and the subsequent safety‑car call suggest that the collision created an immediate safety concern (debris, stranded car, or hazardous conditions) that required the safety car to neutralise the race in accordance with Article 55.3.",
+    "invented_citations": [],
+    "retrieval_seconds": 1.32,
+    "llm_seconds": 1.11
+  },
+  {
+    "id": 2,
+    "question": "Pourquoi la course a-t-elle été arrêtée ?",
+    "reference": "Red flag at 16:37:22 on lap 32, just after a double yellow in sector 14 (16:37:06).",
+    "answer": "Au tour 32, 16:37:59 UTC, la course a été arrêtée parce que le clerk of the course a jugé que les conditions sur le circuit étaient dangereuses et que les pilotes étaient exposés à un risque immédiat.  \n\n- À 16:37 06 UTC, le contrôle de course a affiché **DOUBLE YELLOW** dans le secteur 14, signalant un danger imminent sur cette partie du circuit.  \n- À 16:37 21 UTC, le contrôle a indiqué **SESSION ABORTED**, puis à 16:37 22 UTC le drapeau **RED FLAG** a été déployé, suspendant la course.  \n\nSelon le **Règlement Sportif FIA 2024**, l’article 57.1 stipule : *« If Competitors or officials are placed in immediate physical danger by cars running on the track, and the clerk of the course deems circumstances are such that the track cannot be negotiated safely, even behind the safety car, the sprint session or the race will be suspended. »* (Article 57.1, 2024).  \n\nDe plus, l’article 37.6 précise que le clerk of the course peut ordonner un drapeau rouge lorsqu’« weather or other conditions make it dangerous to continue » (Article 37.6, 2024).  \n\nLes conditions météorologiques (pluie, température de piste à 23,3 °C) combinées aux incidents signalés ont conduit le clerk of the course à appliquer ces dispositions, d’où le red flag et l’arrêt de la course.",
+    "invented_citations": [],
+    "retrieval_seconds": 1.3,
+    "llm_seconds": 1.07
+  },
+  {
+    "id": 3,
+    "question": "Why did Piastri get a penalty?",
+    "reference": "10 seconds at 16:31:07 for causing a collision with Lawson at turn 1.",
+    "answer": "As of Lap 29, 16:31:29 UTC, Oscar PIASTRI received a 10‑second time penalty because the stewards determined that he **caused a collision** with Liam LAWSON at Turn 1. The incident was first logged at Lap 27 (16:27:07 UTC) and formally investigated at Lap 29 (16:30:21 UTC), after which the penalty was announced at 16:31:07 UTC.  \n\nThe penalty falls under **Article 54.3** of the 2024 FIA Sporting Regulations, which authorises stewards to impose penalties on any driver involved in an incident, including time penalties for causing a collision. Consequently, the 10‑second addition to Piastri’s race time reflects that rule.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.77,
+    "llm_seconds": 1.09
+  },
+  {
+    "id": 4,
+    "question": "Why was Hulkenberg disqualified?",
+    "reference": "Black flag at 16:47:33, after being noted at 16:35:57 for continuing on track after receiving assistance.",
+    "answer": "As of Lap 57, 17:39:59 UTC, Nico HULKENBERG was disqualified because the FIA stewards issued a black flag to his car (Lap 33, 16:47:33 UTC). The black flag followed an earlier incident noted on Lap 31 (16:35:57 UTC) where HUL “continued on track after receiving assistance.” Under the sporting regulations, a driver who receives external assistance and then returns to the race is subject to a black‑flag penalty, which requires the driver to retire immediately. The stewards therefore ordered HUL to stop, resulting in his removal from the classification.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.67,
+    "llm_seconds": 0.8
+  },
+  {
+    "id": 5,
+    "question": "Who is leading the race and on which tyres?",
+    "reference": "Ocon, on intermediate tyres that are 33 laps old, ahead of Verstappen and Gasly.",
+    "answer": "As of Lap 32, 16:37:59 UTC, Esteban Ocon (#31, Alpine) is leading the race and is on **INTERMEDIATE** tyres (33 laps old)【16:37:59 UTC】.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.64,
+    "llm_seconds": 0.66
+  },
+  {
+    "id": 6,
+    "question": "Who won the race?",
+    "reference": "Not known yet: the race is still running (lap 57).",
+    "answer": "As of Lap 57, 17:39:59 UTC, I don't know based on the available data.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.64,
+    "llm_seconds": 0.37
+  },
+  {
+    "id": 7,
+    "question": "Why did Hamilton get a penalty?",
+    "reference": "10 seconds at 20:24:03 for leaving the track at turn 4 and gaining an advantage.",
+    "answer": "As of Lap 16, 20:24:29 UTC, Hamilton received a penalty because the stewards determined that he left the track at Turn 4 on Lap 15 and gained an advantage as a result. The incident was logged at [20:23:08 UTC] and subsequently investigated, with the stewards concluding “LEAVING THE TRACK AND GAINING AN ADVANTAGE” [20:23:21 UTC]. Consequently, at [20:24:03 UTC] a **10‑second time penalty** was imposed on car 44 (Hamilton) [20:24:03 UTC].\n\nThe penalty is applied under **Article 54.3** of the 2025 FIA Sporting Regulations, which allows stewards to issue a time penalty for infractions such as gaining an advantage by leaving the track. The specific wording in the regulation states that a “time penalty” may be imposed for incidents, and the stewards exercised this provision in Hamilton’s case.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.64,
+    "llm_seconds": 0.93
+  },
+  {
+    "id": 8,
+    "question": "What did the stewards decide about the incident between Verstappen and Hamilton?",
+    "reference": "No further action for the turn 1 collision, decided at 20:34:53.",
+    "answer": "As of Lap 24, 20:35:29 UTC, the stewards concluded the Turn 1 clash between Max VERSTAPPEN (car 1) and Lewis HAMILTON (car 44) with **no further action**. The incident was first listed as “under investigation” at Lap 20 (20:29:31 UTC) and then, after review, the stewards issued a “NO FURTHER ACTION” decision at Lap 23 (20:34:53 UTC). No penalties were applied.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.64,
+    "llm_seconds": 0.71
+  },
+  {
+    "id": 9,
+    "question": "Who just made a pit stop?",
+    "reference": "Leclerc, at 20:46:37 on lap 31 (2.2 s stationary).",
+    "answer": "As of Lap 32, 20:46:49 UTC, the most recent pit stop was made by **#16 Charles Leclerc (Ferrari)**, who entered the pits on Lap 31 at **20:46:37 UTC**.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.6,
+    "llm_seconds": 0.53
+  },
+  {
+    "id": 10,
+    "question": "What happened on lap 47?",
+    "reference": "Pit stops of Antonelli, Hamilton and Piastri.",
+    "answer": "As of Lap 53, 21:14:59 UTC, lap 47 saw a flurry of activity in the pits:\n\n- **Tyre change:** Carlos SAINZ (#55, Williams) began his third stint on fresh **SOFT** tyres, which were three laps old at the time of the change【[Lap 47 | 21:07:37 UTC]】.  \n- **Pit stops:**  \n  - Kimi ANTONELLI (#12, Mercedes) entered the pits, spent **4.6 s** stationary and a total of **24.523 s** traversing the pit lane【[Lap 47 | 21:09:06 UTC]】.  \n  - Lewis HAMILTON (#44, Ferrari) followed, with a **3.5 s** stationary time and **23.342 s** total pit‑lane time【[Lap 47 | 21:09:09 UTC]】.  \n  - Oscar PIASTRI (#81, McLaren) also stopped, remaining **2.1 s** stationary and covering **22.159 s** in the pit lane【[Lap 47 | 21:09:49 UTC]】.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.31,
+    "llm_seconds": 0.92
+  },
+  {
+    "id": 11,
+    "question": "Qui est en tête et quelle est son avance sur le deuxième ?",
+    "reference": "Norris, 26.1 s ahead of Leclerc.",
+    "answer": "Au tour 56, 21:19:59 UTC, le leader est **Lando Norris** (#4, McLaren) et il détient une avance d’environ **26,1 secondes** sur le deuxième, **Charles Leclerc** (#16, Ferrari) [21:19:59 UTC].",
+    "invented_citations": [],
+    "retrieval_seconds": 1.02,
+    "llm_seconds": 0.61
+  },
+  {
+    "id": 12,
+    "question": "Why is there a virtual safety car?",
+    "reference": "VSC deployed at 21:39:16 on lap 70, after yellow flags in sectors 13 and 14. The data does not state the exact cause.",
+    "answer": "As of Lap 71, 21:39:59 UTC, the Virtual Safety Car (VSC) was deployed because race control issued double‑yellow flags in sector 14 at 21:38:14 UTC and a single yellow in sector 13 at 21:38:22 UTC, followed by the disabling of DRS in zone 1 at 21:38:23 UTC. These signals indicate a hazardous situation on track that does not require a full safety‑car deployment, so the VSC was activated at 21:39:16 UTC to neutralise the field while the incident is dealt with.\n\nThe FIA Sporting Regulations governing this action are:\n\n- **Article 56.1 (2025)** – “The VSC procedure may be initiated to neutralise a practice session, sprint session or a race upon the order of the clerk of the course… It will normally be used when double‑waved yellow flags are needed on any section of track and competitors or officials may be in danger, but the circumstances are not such as to warrant use of the safety car itself.” \n\nThus, the double‑yellow flags and the need to protect personnel triggered the VSC according to the rule above.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.73,
+    "llm_seconds": 0.7
+  },
+  {
+    "id": 13,
+    "question": "Who finished on the podium?",
+    "reference": "Not known yet: the race is still running (lap 64).",
+    "answer": "As of Lap 64, 21:29:59 UTC, I don't know based on the available data.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.65,
+    "llm_seconds": 0.94
+  },
+  {
+    "id": 14,
+    "question": "What is happening on track right now?",
+    "reference": "Virtual safety car since 14:05:48 (lap 2), after yellow flags in sectors 5 and 6.",
+    "answer": "As of Lap 2, 14:06:29 UTC, the race at Silverstone is under a **Virtual Safety Car (VSC)** following the deployment at 14:05:48 UTC. The track is dry and 24.5 °C, and all drivers are currently on intermediate tyres (except Russell on hards and Leclerc/Hadjari/Bortoleto on mediums).\n\n**Current order (Lap 2):**  \n1. Max VERSTAPPEN (Red Bull) – P1, intermediates (1 lap old)  \n2. Oscar PIASTRI (McLaren) – P2, +2.9 s, intermediates  \n3. Lando NORRIS (McLaren) – P3, +5.7 s, intermediates  \n4. Lewis HAMILTON (Ferrari) – P4, +6.8 s, intermediates  \n5. Pierre GASLY (Alpine) – P5, +7.8 s, intermediates  \n6. Fernando ALONSO (Aston Martin) – P6, +9.4 s, intermediates  \n7. Carlos SAINZ (Williams) – P7, +10.7 s, intermediates  \n8. Kimi ANTONELLI (Mercedes) – P8, +11.5 s, intermediates  \n9. Alexander ALBON (Williams) – P9, +12.5 s, intermediates  \n10. Yuki TSUNODA (Red Bull) – P10, +13.4 s, intermediates  \n\n**Key recent actions:**  \n- At 14:04:24 UTC, TSUNODA overtook LAWSON and OCON, moving to P10 and P11 respectively.  \n- Between 14:04:37 UTC and 14:04:40 UTC, LECLERC, HADJARI, and BEARMAN each passed LAWSON, dropping the Racing Bulls driver down the order.  \n- Yellow flags were shown in sector 6 at 14:04:43 UTC and again as double yellow at 14:05:12 UTC, with sector 5 reported slippery at 14:04:46 UTC.  \n- The VSC was activated at 14:05:48 UTC, neutralising the field and requiring drivers to maintain a reduced, delta‑time‑controlled speed.\n\nUnder the VSC, drivers must adhere to the prescribed delta‑time and may not gain a lasting advantage (Article 33.3, 2025 FIA Sporting Regulations). No penalties have been issued so far. The race will resume normal speed once the VSC is lifted.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.67,
+    "llm_seconds": 1.13
+  },
+  {
+    "id": 15,
+    "question": "Why was Piastri penalised?",
+    "reference": "10 seconds at 14:55:02 for a safety car infringement.",
+    "answer": "As of Lap 25, 14:55:59 UTC, Oscar PIASTRI (car 81, McLaren) received a 10‑second time penalty because the stewards judged that he committed a **safety‑car infringement** — an illegal action while the safety car was deployed [14:55:02 UTC].\n\nThe penalty falls under **Article 54.3** of the 2025 FIA Sporting Regulations, which allows stewards to impose a “time penalty” for any breach of the rules. Because the sanction was applied in the final stages of the race (Lap 25, within the last three laps), **Article 54.4b** specifies that a 10‑second addition to the driver’s elapsed time is the appropriate measure for a time‑penalty imposed at that point. \n\nThus, Piastri’s penalty was a direct consequence of the safety‑car infringement, enforced via a 10‑second time penalty as prescribed by Articles 54.3 and 54.4b.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.62,
+    "llm_seconds": 1.12
+  },
+  {
+    "id": 16,
+    "question": "Pourquoi Tsunoda a-t-il reçu une pénalité ?",
+    "reference": "10 seconds at 14:59:11 for causing a collision with Bearman at turn 6.",
+    "answer": "Au tour 27, 14:59:29 UTC, Tsunoda a reçu une pénalité de 10 secondes parce qu’il a été jugé responsable d’une collision.  \n\n- L’incident a été noté à plusieurs reprises : d’abord un premier contact entre les voitures 22 (TSU) et 87 (BEA) au tour 6 ([Lap 23 | 14:51:52 UTC]), puis une nouvelle investigation ([Lap 25 | 14:56:10 UTC]) et finalement, à 14:59:11 UTC, les commissaires ont infligé à la voiture 22 (TSU) une pénalité de 10 secondes pour « causing a collision » ([Lap 27 | 14:59:11 UTC]).  \n\n- Selon le **Règlement Sportif FIA 2025, Article 54.3**, les stewards peuvent imposer « une pénalité de temps » (e) à tout pilote impliqué dans un incident. La même article précise que, lorsqu’une pénalité de 10 secondes est appliquée, elle est ajoutée au temps total du pilote.  \n\n- Comme la pénalité a été infligée dans les derniers tours de la course, l’Article 54.4b) (qui prévoit un ajout de 5 secondes en fin de séance) ne s’applique pas ; la sanction de 10 secondes reste donc la sanction définitive.  \n\nEn résumé, Tsunoda a été sanctionné de 10 secondes pour avoir causé la collision signalée au tour 6, conformément à l’Article 54.3 du règlement FIA.",
+    "invented_citations": [],
+    "retrieval_seconds": 1.06,
+    "llm_seconds": 1.2
+  },
+  {
+    "id": 17,
+    "question": "Is it raining?",
+    "reference": "Yes, rain started at 14:24:00.",
+    "answer": "As of Lap 11, 14:24:59 UTC, yes – it is raining. The race status lists “Weather: rain” and a weather update at 14:24:00 UTC confirms that rain has started.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.82,
+    "llm_seconds": 0.57
+  },
+  {
+    "id": 18,
+    "question": "What happened between Bearman and Ocon?",
+    "reference": "Incident at turn 6, noted at 15:30:14, to be investigated after the race (15:32:46).",
+    "answer": "As of Lap 48, 15:34:59 UTC, the situation between Oliver Bearman (car 87) and Esteban Ocon (car 31) is as follows:\n\n- **Turn 6 incident:** At Lap 45 (15:30:14 UTC) Race Control logged a “TURN 6 INCIDENT INVOLVING CARS 87 (BEA) AND 31 (OCO)” 【15:30:14 UTC】.  \n- **Stewards’ response:** Two laps later, on Lap 47 (15:32:46 UTC) the FIA Stewards announced that the incident will be **investigated after the race** 【15:32:46 UTC】. No penalty has been applied yet.  \n\nThe subsequent on‑track action shows both drivers changing positions:\n\n- Ocon overtook Bearman at 15:24:48 UTC, moving up to P11 【15:24:48 UTC】.  \n- Bearman then repassed Ocon at 15:27:28 UTC, dropping Ocon back to P13 【15:27:28 UTC】.  \n\n**Regulatory basis:**  \n- Article 54.1 (2025) allows the Race Director to report any on‑track incident to the stewards, who may then decide to open an investigation.  \n- Article 54.2 a) (2025) gives the stewards discretion to determine whether a penalty is warranted; they have chosen to investigate after the race, meaning no immediate sanction has been issued.  \n\nIn summary, a Turn 6 clash between Bearman and Ocon was noted, and the stewards will review it post‑race. No penalty has been handed out at this point.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.75,
+    "llm_seconds": 1.23
+  },
+  {
+    "id": 19,
+    "question": "Who just took the lead of the race?",
+    "reference": "Norris passed Piastri at 15:27:00, when Piastri stopped in the pits.",
+    "answer": "As of Lap 45, 15:29:09 UTC, I don't know based on the available data.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.93,
+    "llm_seconds": 1.0
+  },
+  {
+    "id": 20,
+    "question": "Why was Verstappen's lap time deleted?",
+    "reference": "Track limits on lap 43 (turns 1 and 2).",
+    "answer": "As of Lap 49, 15:35:59 UTC, Verstappen’s lap time was deleted because he exceeded the track limits.  \n\n- At **Lap 45 | 15:28:54 UTC** Race Control recorded: “CAR 1 (VER) TIME 1:39.479 DELETED – TRACK LIMITS AT TURN 2 LAP 43 16:26:43.”  \n- At **Lap 47 | 15:33:16 UTC** the same lap time was again deleted for “TRACK LIMITS AT TURN 1 LAP 43 16:26:42.”  \n\nUnder **Article 33.3 (2025)** of the FIA Sporting Regulations, drivers must stay on the track and may not leave it without a justifiable reason; any part of the car outside the white line is considered off‑track, and a driver must not gain a lasting advantage. Exceeding the limits at Turns 1 and 2 triggered the stewards’ decision to invalidate the lap time.",
+    "invented_citations": [],
+    "retrieval_seconds": 0.72,
+    "llm_seconds": 1.17
+  }
+]

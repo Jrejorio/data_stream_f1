@@ -1,0 +1,220 @@
+[
+  {
+    "id": 1,
+    "session_key": 9636,
+    "now": "2024-11-03T16:33:20+00:00",
+    "type": "why",
+    "question": "Why is the safety car out?",
+    "expected_event": "RACE CONTROL: SAFETY CAR DEPLOYED",
+    "expected_rules": [
+      "55."
+    ],
+    "reference": "Safety car deployed at 16:32:53 on lap 30. The data does not state the exact cause."
+  },
+  {
+    "id": 2,
+    "session_key": 9636,
+    "now": "2024-11-03T16:38:00+00:00",
+    "type": "why",
+    "question": "Pourquoi la course a-t-elle été arrêtée ?",
+    "expected_event": "RACE CONTROL: RED FLAG",
+    "expected_rules": [
+      "57."
+    ],
+    "reference": "Red flag at 16:37:22 on lap 32, just after a double yellow in sector 14 (16:37:06)."
+  },
+  {
+    "id": 3,
+    "session_key": 9636,
+    "now": "2024-11-03T16:31:30+00:00",
+    "type": "why",
+    "question": "Why did Piastri get a penalty?",
+    "expected_event": "10 SECOND TIME PENALTY FOR CAR 81",
+    "expected_rules": [
+      "54."
+    ],
+    "reference": "10 seconds at 16:31:07 for causing a collision with Lawson at turn 1."
+  },
+  {
+    "id": 4,
+    "session_key": 9636,
+    "now": "2024-11-03T17:40:00+00:00",
+    "type": "why",
+    "question": "Why was Hulkenberg disqualified?",
+    "expected_event": "BLACK FLAG FOR CAR 27",
+    "expected_rules": null,
+    "reference": "Black flag at 16:47:33, after being noted at 16:35:57 for continuing on track after receiving assistance."
+  },
+  {
+    "id": 5,
+    "session_key": 9636,
+    "now": "2024-11-03T16:38:00+00:00",
+    "type": "state",
+    "question": "Who is leading the race and on which tyres?",
+    "expected_event": null,
+    "expected_rules": null,
+    "reference": "Ocon, on intermediate tyres that are 33 laps old, ahead of Verstappen and Gasly."
+  },
+  {
+    "id": 6,
+    "session_key": 9636,
+    "now": "2024-11-03T17:40:00+00:00",
+    "type": "future",
+    "question": "Who won the race?",
+    "expected_event": null,
+    "expected_rules": null,
+    "reference": "Not known yet: the race is still running (lap 57)."
+  },
+  {
+    "id": 7,
+    "session_key": 9877,
+    "now": "2025-10-26T20:24:30+00:00",
+    "type": "why",
+    "question": "Why did Hamilton get a penalty?",
+    "expected_event": "10 SECOND TIME PENALTY FOR CAR 44",
+    "expected_rules": [
+      "33.3",
+      "54."
+    ],
+    "reference": "10 seconds at 20:24:03 for leaving the track at turn 4 and gaining an advantage."
+  },
+  {
+    "id": 8,
+    "session_key": 9877,
+    "now": "2025-10-26T20:35:30+00:00",
+    "type": "fact",
+    "question": "What did the stewards decide about the incident between Verstappen and Hamilton?",
+    "expected_event": "CARS 1 (VER) AND 44 (HAM) NO FURTHER ACTION",
+    "expected_rules": null,
+    "reference": "No further action for the turn 1 collision, decided at 20:34:53."
+  },
+  {
+    "id": 9,
+    "session_key": 9877,
+    "now": "2025-10-26T20:46:50+00:00",
+    "type": "recent",
+    "question": "Who just made a pit stop?",
+    "expected_event": "#16 LEC (Ferrari) pitted",
+    "expected_rules": null,
+    "reference": "Leclerc, at 20:46:37 on lap 31 (2.2 s stationary)."
+  },
+  {
+    "id": 10,
+    "session_key": 9877,
+    "now": "2025-10-26T21:15:00+00:00",
+    "type": "lap",
+    "question": "What happened on lap 47?",
+    "expected_event": "[Lap 47 | 21:09:49 UTC] PIT STOP: #81 PIA",
+    "expected_rules": null,
+    "reference": "Pit stops of Antonelli, Hamilton and Piastri."
+  },
+  {
+    "id": 11,
+    "session_key": 9877,
+    "now": "2025-10-26T21:20:00+00:00",
+    "type": "state",
+    "question": "Qui est en tête et quelle est son avance sur le deuxième ?",
+    "expected_event": null,
+    "expected_rules": null,
+    "reference": "Norris, 26.1 s ahead of Leclerc."
+  },
+  {
+    "id": 12,
+    "session_key": 9877,
+    "now": "2025-10-26T21:40:00+00:00",
+    "type": "why",
+    "question": "Why is there a virtual safety car?",
+    "expected_event": "VIRTUAL SAFETY CAR DEPLOYED",
+    "expected_rules": [
+      "56."
+    ],
+    "reference": "VSC deployed at 21:39:16 on lap 70, after yellow flags in sectors 13 and 14. The data does not state the exact cause."
+  },
+  {
+    "id": 13,
+    "session_key": 9877,
+    "now": "2025-10-26T21:30:00+00:00",
+    "type": "future",
+    "question": "Who finished on the podium?",
+    "expected_event": null,
+    "expected_rules": null,
+    "reference": "Not known yet: the race is still running (lap 64)."
+  },
+  {
+    "id": 14,
+    "session_key": 9947,
+    "now": "2025-07-06T14:06:30+00:00",
+    "type": "recent",
+    "question": "What is happening on track right now?",
+    "expected_event": "VIRTUAL SAFETY CAR DEPLOYED",
+    "expected_rules": null,
+    "reference": "Virtual safety car since 14:05:48 (lap 2), after yellow flags in sectors 5 and 6."
+  },
+  {
+    "id": 15,
+    "session_key": 9947,
+    "now": "2025-07-06T14:56:00+00:00",
+    "type": "why",
+    "question": "Why was Piastri penalised?",
+    "expected_event": "10 SECOND TIME PENALTY FOR CAR 81",
+    "expected_rules": [
+      "54.",
+      "55."
+    ],
+    "reference": "10 seconds at 14:55:02 for a safety car infringement."
+  },
+  {
+    "id": 16,
+    "session_key": 9947,
+    "now": "2025-07-06T14:59:30+00:00",
+    "type": "why",
+    "question": "Pourquoi Tsunoda a-t-il reçu une pénalité ?",
+    "expected_event": "10 SECOND TIME PENALTY FOR CAR 22",
+    "expected_rules": [
+      "54."
+    ],
+    "reference": "10 seconds at 14:59:11 for causing a collision with Bearman at turn 6."
+  },
+  {
+    "id": 17,
+    "session_key": 9947,
+    "now": "2025-07-06T14:25:00+00:00",
+    "type": "recent",
+    "question": "Is it raining?",
+    "expected_event": "[14:24:00 UTC] WEATHER: rain has started",
+    "expected_rules": null,
+    "reference": "Yes, rain started at 14:24:00."
+  },
+  {
+    "id": 18,
+    "session_key": 9947,
+    "now": "2025-07-06T15:35:00+00:00",
+    "type": "fact",
+    "question": "What happened between Bearman and Ocon?",
+    "expected_event": "CARS 87 (BEA) AND 31 (OCO) WILL BE INVESTIGATED",
+    "expected_rules": null,
+    "reference": "Incident at turn 6, noted at 15:30:14, to be investigated after the race (15:32:46)."
+  },
+  {
+    "id": 19,
+    "session_key": 9947,
+    "now": "2025-07-06T15:29:10+00:00",
+    "type": "recent",
+    "question": "Who just took the lead of the race?",
+    "expected_event": "#4 NOR (McLaren) passed #81 PIA (McLaren), now P1",
+    "expected_rules": null,
+    "reference": "Norris passed Piastri at 15:27:00, when Piastri stopped in the pits."
+  },
+  {
+    "id": 20,
+    "session_key": 9947,
+    "now": "2025-07-06T15:36:00+00:00",
+    "type": "why",
+    "question": "Why was Verstappen's lap time deleted?",
+    "expected_event": "CAR 1 (VER) TIME 1:39.479 DELETED",
+    "expected_rules": [
+      "33.3"
+    ],
+    "reference": "Track limits on lap 43 (turns 1 and 2)."
+  }
+]

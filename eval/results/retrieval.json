@@ -1,0 +1,510 @@
+{
+  "summary": {
+    "1. similarity only": {
+      "events_found": "13/16",
+      "rules_found": "8/8",
+      "future_events": "61/194",
+      "questions_with_future": "16/20"
+    },
+    "2. + time filter": {
+      "events_found": "13/16",
+      "rules_found": "8/8",
+      "future_events": "0/194",
+      "questions_with_future": "0/20"
+    },
+    "3. + recency (ours)": {
+      "events_found": "15/16",
+      "rules_found": "8/8",
+      "future_events": "0/194",
+      "questions_with_future": "0/20"
+    }
+  },
+  "details": {
+    "1. similarity only": [
+      {
+        "id": 1,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 4
+      },
+      {
+        "id": 2,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 7
+      },
+      {
+        "id": 3,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 1
+      },
+      {
+        "id": 4,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 2
+      },
+      {
+        "id": 5,
+        "session_key": 9636,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 7
+      },
+      {
+        "id": 6,
+        "session_key": 9636,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 5
+      },
+      {
+        "id": 7,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 5
+      },
+      {
+        "id": 8,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 1
+      },
+      {
+        "id": 9,
+        "session_key": 9877,
+        "event_found": false,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 4
+      },
+      {
+        "id": 10,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": null,
+        "events": 4,
+        "future_events": 0
+      },
+      {
+        "id": 11,
+        "session_key": 9877,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 2
+      },
+      {
+        "id": 12,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 1
+      },
+      {
+        "id": 13,
+        "session_key": 9877,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 6
+      },
+      {
+        "id": 14,
+        "session_key": 9947,
+        "event_found": false,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 7
+      },
+      {
+        "id": 15,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 3
+      },
+      {
+        "id": 16,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 1
+      },
+      {
+        "id": 17,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 5
+      },
+      {
+        "id": 18,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 19,
+        "session_key": 9947,
+        "event_found": false,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 20,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      }
+    ],
+    "2. + time filter": [
+      {
+        "id": 1,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 2,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 3,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 4,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 5,
+        "session_key": 9636,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 6,
+        "session_key": 9636,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 7,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 8,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 9,
+        "session_key": 9877,
+        "event_found": false,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 10,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": null,
+        "events": 4,
+        "future_events": 0
+      },
+      {
+        "id": 11,
+        "session_key": 9877,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 12,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 13,
+        "session_key": 9877,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 14,
+        "session_key": 9947,
+        "event_found": false,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 15,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 16,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 17,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 18,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 19,
+        "session_key": 9947,
+        "event_found": false,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 20,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      }
+    ],
+    "3. + recency (ours)": [
+      {
+        "id": 1,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 2,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 3,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 4,
+        "session_key": 9636,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 5,
+        "session_key": 9636,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 6,
+        "session_key": 9636,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 7,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 8,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 9,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 10,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": null,
+        "events": 4,
+        "future_events": 0
+      },
+      {
+        "id": 11,
+        "session_key": 9877,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 12,
+        "session_key": 9877,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 13,
+        "session_key": 9877,
+        "event_found": null,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 14,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 15,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 16,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 17,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 18,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 19,
+        "session_key": 9947,
+        "event_found": false,
+        "rule_found": null,
+        "events": 10,
+        "future_events": 0
+      },
+      {
+        "id": 20,
+        "session_key": 9947,
+        "event_found": true,
+        "rule_found": true,
+        "events": 10,
+        "future_events": 0
+      }
+    ]
+  }
+}
