@@ -135,7 +135,26 @@ data_stream_f1/
 ```
 
 ## Indexing — Member B
-*To be completed.*
+
+Run from the repository root, with the infrastructure started:
+```bash
+python rules/index_rules.py         # once: FIA Sporting Regulations → collection f1_rules
+python -m src.consumer.indexer      # leave it running, then start main.py in another terminal
+```
+The indexer reads all `f1.*` topics and writes in two places:
+
+| Destination | Content | Answers |
+|---|---|---|
+| ChromaDB, collection `f1_events` | one sentence per event (race control, pit stops, overtakes, tyres, rain changes, final result) | "What happened?" |
+| SQLite, `data/state.db` | latest values only: position, gaps, tyres, lap, track status, weather | "Where do things stand?" |
+
+- `src/consumer/templates.py`: event → sentence
+- `src/consumer/state.py`: race state (SQLite)
+- `src/consumer/indexer.py`: main loop
+
+Kafka offsets are committed after writing, and the document id is the `event_id`: after a crash the indexer resumes where it stopped, without loss or duplicates. If ChromaDB is down, it retries every 2 s. Ctrl+C writes the produced → indexed latency to `eval/results/`.
+
+For a clean slate, also delete the state file: `docker compose down -v && rm -f data/state.db` (this also deletes `f1_rules`, so run `index_rules.py` again).
 
 ## RAG app and evaluation — Member C
 *To be completed.*
