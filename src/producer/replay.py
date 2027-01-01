@@ -26,6 +26,10 @@ DATE_TYPES = {"sessions" : "stream_start",
                "stints" : "date_start",
                "session_result" : "date_end",
                "clock" : "date"}
+# A lap is sent when it starts, so its results are removed: they would leak the future.
+LAP_RESULTS = ["lap_duration", "duration_sector_1", "duration_sector_2", "duration_sector_3",
+               "segments_sector_1", "segments_sector_2", "segments_sector_3",
+               "i1_speed", "i2_speed", "st_speed"]
 
 def create_topics():
     a = AdminClient({"bootstrap.servers": "localhost:9092"})
@@ -38,6 +42,8 @@ def add_dates(stints, laps, sessions, drivers, session_result, date_start, date_
     lookup = {}
     for lap in laps:
         lookup[(lap["driver_number"], lap["lap_number"])] = lap.get("date_start")
+        for field in LAP_RESULTS:
+            lap.pop(field, None)
     for stint in stints:
         stint["date_start"] = lookup[(stint["driver_number"], stint["lap_start"])]
         del stint["lap_end"]

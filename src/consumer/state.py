@@ -93,7 +93,6 @@ def update_state(db, event):
         set_race(db, key, "now_ts", event["ts"])
 
     elif endpoint == "laps":
-        # lap_duration is not used: it is sent when the lap starts, so it leaks the future.
         race = get_race(db, key)
         if race is None or race["current_lap"] is None or event["lap"] > race["current_lap"]:
             set_race(db, key, "current_lap", event["lap"])
